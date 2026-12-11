@@ -21,31 +21,30 @@ var init = function (window) {
         
         // TODO 1 : Declare and initialize our variables
             var circles = []
-      var circle = draw.randCircleInArea(canvas,true,true,"#999,2");
-      physikz.addRandVelocity(circle,canvas,5,5);
-      view.addChild(circle);
-      circle.push(circle)      
+    //   var circle = draw.randCircleInArea(canvas,true,true,"#999,2");
+    //   physikz.addRandVelocity(circle,canvas,5,5);
+    //   view.addChild(circle);
+    //   circle.push(circle)      
 
         // TODO 2 : Create a function that draws a circle 
-         function drawCircle(){
+        function drawCircle(){
          var circle = draw.randomCircleInArea(canvas, true, true, "#999", 2);
-physikz.addRandomVelocity(circle, canvas, 5, 5);
-view.addChild(circle);
-circles.push(circle);
+            physikz.addRandomVelocity(circle, canvas, 5, 5);
+            view.addChild(circle);
+            circles.push(circle);
     
-            
+         } 
            
         // TODO 3 : Call the drawCircle() function
-         drawCircle();
-         drawCircle();
-         drawCircle();
-         drawCircle();
-         drawCircle();
+        
   
-
+          
 
         // TODO 7 : Use a loop to create multiple circles
       
+          for(var i = 0;i <   50; i++){
+            drawCircle()
+          } 
 
 
 
@@ -60,13 +59,18 @@ circles.push(circle);
         */
         function update() {
             // TODO 4 : Update the position of each circle using physikz.updatePosition()
-
+        //   for(var i = 0 ;i < circles.length; i++){
+        //   physikz.updatePosition(circles[i])
+        //   }
             
             // TODO 5 : Call game.checkCirclePosition() on your circles
            
 
             // TODO 8 / TODO 9 : Iterate over the array
-           
+           for (var i = 0; i < circles.length; i++){
+            physikz.updatePosition(circles[i]);
+            game.checkCirclePosition(circles[i]);
+           }
             
         }
     
@@ -83,8 +87,8 @@ circles.push(circle);
             }
             
             // TODO 6 : YOUR CODE STARTS HERE //////////////////////
-            
-
+            if ( circle.x > canvas.width ){
+                 circle.x = 0;
 
             // YOUR TODO 6 CODE ENDS HERE //////////////////////////
         }
