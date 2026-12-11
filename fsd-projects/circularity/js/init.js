@@ -20,12 +20,12 @@ var init = function (window) {
         ///////////////////
         
         // TODO 1 : Declare and initialize our variables
-
-
+            PROGRAM SETUP
+            var  circles
 
         // TODO 2 : Create a function that draws a circle 
-        
-
+             PROGRAM SETUP      
+            drawCircle() function
 
         // TODO 3 : Call the drawCircle() function
 
